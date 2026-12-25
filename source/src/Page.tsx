@@ -11,7 +11,8 @@ const nav=['Home','Research','Publications','Archive','About']
 const signin=archiveHost+"/signin-with-chatgpt?return_to=%2F%3Fmanage%3D1%23archive"
 const linkedin="https://www.linkedin.com/in/nayandas-254776293/"
 function Logo(){return <a className="brand" href="#home"><img src="/favicon.svg" alt=""/>Nayan Das</a>}
-const url=(file:Entry)=>archiveHost+'/api/archive?id='+encodeURIComponent(file.id)
+const studies:Entry[]=[{"id": "study-lab-notes", "title": "Selected laboratory notes", "description": "October to December 2026 · Measurements, FPGA timing and bench checks.", "visible": true, "date": "2026-12-25", "name": "lab-notes.pdf", "digest": "aec6fa5f82c8a46fcc6dc70819a356e876954c9de957468117b2a29eb4e5a68f", "category": "Reports", "size": 2923, "link": ""}, {"id": "study-precision", "title": "Coarse and fine phase control", "description": "Precision PLL · Controller transfer, simulated fault tests and timing limits.", "visible": true, "date": "2026-12-25", "name": "precision.pdf", "digest": "4bb3aca5748757b5f48e114dccda3c9317b40d11b0b042f0bccf6a5230702112", "category": "Reports", "size": 2874, "link": ""}, {"id": "study-rin", "title": "Helium-neon laser intensity noise", "description": "RIN · Normalization and overlap checks for 15 waveforms.", "visible": true, "date": "2026-12-25", "name": "rin.pdf", "digest": "2a12e2ca752eb40b0fbca80a657f0f6d03f97ea6517ae50dd29e8487cec2160b", "category": "Reports", "size": 2923, "link": ""}, {"id": "study-spectra", "title": "Five-band noise spectra", "description": "Provisional plot · Laser, detector and digitizer from 1 Hz to 1 MHz.", "visible": true, "date": "2026-12-25", "name": "spectra.pdf", "digest": "63ff5a15e0cb684e88ed76812e99954d80e8d6b776cff155462d71f542852f18", "category": "Reports", "size": 33241, "link": ""}, {"id": "study-laser", "title": "Laser noise at 1–100 Hz", "description": "Provisional plot · DC-referred spectrum of the illuminated detector.", "visible": true, "date": "2026-12-25", "name": "laser.pdf", "digest": "335951f8ff4beff870476f194d46172ce45c6a726bed60c8550a1e88d790f11d", "category": "Reports", "size": 28482, "link": ""}]
+const url=(file:Entry)=>studies.includes(file)?"/research/"+file.name:archiveHost+'/api/archive?id='+encodeURIComponent(file.id)
 export default function Page(){
  const [active,setActive]=useState('Home'),[menu,setMenu]=useState(false),[all,setAll]=useState(false),[modal,setModal]=useState(''),[idx,setIdx]=useState(0),[category,setCategory]=useState('All files'),[q,setQ]=useState('')
  const [portrait,setPortrait]=useState('original')
@@ -29,9 +30,9 @@ export default function Page(){
    if(!Array.isArray(a.items))throw Error()
    if(seq!==generation.current)return
    setPortrait(a.portrait)
-   setItems(a.items.filter((f:Entry)=>f.visible===true))
+   setItems([...studies,...a.items.filter((f:Entry)=>f.visible===true)])
    setStatus('')
-  }catch{if(seq===generation.current){setItems([]);setStatus('Archive temporarily unavailable.')}}
+  }catch{if(seq===generation.current){setItems(studies);setStatus('')}}
   finally{clearTimeout(timer)}
  }
  useEffect(()=>{
@@ -60,7 +61,7 @@ export default function Page(){
  <p>I build FPGA-based control systems and measure laser noise for precision interferometry.</p>
  <div className="actions"><a className="primary" href="#research"><Orbit/>Explore research</a><CV/></div>
  </div></section>
- <section id="research"><div className="wrap">
+ <section id="research"><div className="wrap"><div dangerouslySetInnerHTML={{__html:"<a href=\"/research/\" style=\"display:block;padding:18px 20px;margin-bottom:30px;border:1px solid #305466;border-radius:14px;background:#102234;color:#91e6dd;font-weight:700\">December 2026 \u00b7 Precision PLL, laser noise plots and lab notes \u2197</a>"}}/>
  <div className="heading"><h2>Selected research</h2><button className="textbtn" onClick={()=>setAll(!all)} aria-expanded={all}><Grid2X2 size={16}/>{all?'Show selected':'View all projects'}</button></div>
  <div className="cards">{projects.slice(0,3).map((p,i)=><button key={p.title} className="card" onClick={()=>openProject(i)}>
  <div className="photo"><img src={'/project'+i+'.webp'} alt=""/><span>{i===0?<Cpu/>:i===1?<FlaskConical/>:<Radio/>}{p.area}</span></div>
