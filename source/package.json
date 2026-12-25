@@ -1,0 +1,14 @@
+{
+  "name": "nayan-das-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "vite": "8.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "1.31.0"
+  }
+}

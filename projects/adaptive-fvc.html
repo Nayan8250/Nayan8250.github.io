@@ -1,133 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Adaptive Dual-Input F-to-V Converter | Nayan Das</title>
-
-  <style>
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0b1020;
-      color: #e8ecf3;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 50px 25px;
-    }
-
-    a {
-      color: #79a9ff;
-      text-decoration: none;
-    }
-
-    h1 {
-      font-size: 2.8rem;
-      margin-bottom: 10px;
-    }
-
-    h2 {
-      margin-top: 45px;
-      color: #79a9ff;
-    }
-
-    p {
-      color: #c2cad8;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #18233a;
-      border: 1px solid #31486f;
-      padding: 6px 12px;
-      margin: 5px 5px 5px 0;
-      border-radius: 6px;
-    }
-
-    .back {
-      display: inline-block;
-      margin-bottom: 30px;
-    }
-  </style>
-</head>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive Dual-Input Frequency-to-Voltage Converter | Nayan Das</title>
+<meta name="description" content="FPGA measurement of signed frequency differences between two RF sources using Red Pitaya STEMlab 125-14.">
+<link rel="canonical" href="https://nayan8250.github.io/projects/adaptive-fvc.html">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.svg">
+<style>
+.detail{max-width:800px;padding:64px 0 100px}.detail h1{font-size:clamp(2.2rem,5vw,3.85rem);line-height:1.12;letter-spacing:-.05em;margin-bottom:22px}
+.detail h2{font-size:1.65rem;margin:38px 0 10px}.detail p{font-size:1.09rem}.detail .tags{margin-top:22px}
+.formula{font-size:1.45rem;background:var(--panel);padding:18px;border:1px solid var(--edge);border-radius:12px;text-align:center;color:var(--sky);margin:20px 0}
+</style></head>
 <body>
-
-<div class="container">
-
-  <a class="back" href="../index.html">← Back to Home</a>
-
-  <h1>Adaptive Dual-Input Frequency-to-Voltage Converter</h1>
-
-  <p>
-    FPGA implementation on the Red Pitaya STEMlab 125-14 for real-time,
-    signed frequency-difference measurement and conversion into a
-    proportional analog voltage.
-  </p>
-
-  <div>
-    <span class="tag">Red Pitaya</span>
-    <span class="tag">FPGA</span>
-    <span class="tag">SystemVerilog</span>
-    <span class="tag">Frequency Measurement</span>
-    <span class="tag">Digital Control</span>
-  </div>
-
-  <h2>Project Overview</h2>
-
-  <p>
-    This project was developed as a faster alternative to a conventional
-    reciprocal frequency-counter-based frequency-to-voltage converter.
-    Two input signals are measured simultaneously and their signed
-    frequency difference is calculated in real time.
-  </p>
-
-  <p>
-    The measured frequency error is
-  </p>
-
-  <p>
-    Δf = f<sub>IN2</sub> − f<sub>IN1</sub>
-  </p>
-
-  <p>
-    This signed frequency difference is converted into a proportional
-    DAC voltage and provided at the Red Pitaya analog output.
-  </p>
-
-  <h2>Hardware</h2>
-
-  <p>
-    Red Pitaya STEMlab 125-14, two signal generators, oscilloscope,
-    and FPGA logic implemented in Vivado.
-  </p>
-
-  <h2>FPGA Architecture</h2>
-
-  <p>
-    Architecture diagram and implementation details will be added here.
-  </p>
-
-  <h2>Experimental Results</h2>
-
-  <p>
-    Frequency-versus-voltage and frequency-versus-phase measurements
-    will be added here.
-  </p>
-
-  <h2>Source Code</h2>
-
-  <p>
-    FPGA RTL and project files will be linked here after the public
-    project repository is prepared.
-  </p>
-
-</div>
-
-</body>
-</html>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/favicon.svg" alt="">Nayan Das</a><a class="textbtn" href="/#projects">All projects</a></div></header>
+<main class="wrap detail">
+<div class="label">Digital instrumentation</div>
+<h1>Adaptive dual-input frequency-to-voltage converter</h1>
+<p>I built this FPGA measurement path to track how far two radio-frequency sources drift apart. It turns their frequency difference into a voltage that I can monitor on an oscilloscope.</p>
+<div class="tags"><span>Red Pitaya</span><span>SystemVerilog</span><span>Vivado</span><span>FPGA</span></div>
+<h2>How it works</h2>
+<p>Two signal generators feed the analog inputs of a Red Pitaya STEMlab 125-14. The FPGA measures both frequencies and calculates the signed difference in real time.</p>
+<div class="formula">Δf = f<sub>IN2</sub> − f<sub>IN1</sub></div>
+<p>When the second input runs faster, the output voltage is positive. Reversing the frequencies reverses the voltage sign. The DAC produces a voltage proportional to the difference within its configured range.</p>
+<h2>Why adapt the measurement?</h2>
+<p>A long counting interval can resolve small frequency offsets but responds slowly to a sudden change. The adaptive measurement varies the averaging interval to balance resolution and response time. In the phase-locking setup, this output lets me monitor frequency tracking independently of the feedback voltage.</p>
+<div class="actions"><a href="https://github.com/Nayan8250/red-pitaya-adaptive-fvc" class="primary" rel="noopener noreferrer" target="_blank">Project on GitHub</a><a href="/#archive" class="btn">File archive</a></div>
+</main></body></html>
