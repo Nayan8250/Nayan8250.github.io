@@ -3,13 +3,13 @@ import {BookOpen,Search,Download,FileText,FileCode2,Cpu,SlidersHorizontal,Share2
 import {projects} from './research'
 import {type Entry,types} from './archive'
 import {Wave} from './Wave'
-function CV(){return <a download="Nayan_Das_Academic_CV.pdf" className="btn cv" href="/Nayan_Das_Academic_CV.pdf"><Download size={18}/>Download CV</a>}
+function CV(){return <a className="btn cv" href="/Nayan_Das_Academic_CV.pdf" target="_blank" rel="noopener noreferrer"><FileText size={18}/>View CV</a>}
 const archiveHost="https://nayan-das.sudipta-bhun-3416.chatgpt.site"
 const portraitURL=(v:string)=>archiveHost+'/profile.jpg'+(v==='original'?'':'?v='+encodeURIComponent(v))
 const size=(n:number)=>n>=1048576?(n/1048576).toFixed(1)+' MB':n>=1024?Math.ceil(n/1024)+' KB':n+' B'
 const nav=['Home','Research','Publications','Archive','About']
 const signin=archiveHost+"/signin-with-chatgpt?return_to=%2F%3Fmanage%3D1%23archive"
-const linkedin="https://www.linkedin.com/in/nayandas-254776293/"
+const linkedin="https://www.linkedin.com/in/nayan-das-254776293/"
 function Logo(){return <a className="brand" href="#home"><img src="/favicon.svg" alt=""/>Nayan Das</a>}
 const studies:Entry[]=[{"id": "study-lab-notes", "title": "Selected laboratory notes", "description": "October to December 2026 · Measurements, FPGA timing and bench checks.", "visible": true, "date": "2026-12-25", "name": "lab-notes.pdf", "digest": "aec6fa5f82c8a46fcc6dc70819a356e876954c9de957468117b2a29eb4e5a68f", "category": "Reports", "size": 2923, "link": ""}, {"id": "study-precision", "title": "Coarse + Fine Precision PLL and Allan deviation", "description": "6 pages · Controller design, 20-hour frequency records and short-term stability.", "visible": true, "date": "2026-12-25", "name": "precision.pdf", "digest": "8741df3b81e31b10a4a7eb30248b6fb63aab77470b23e85c98d7460da8975774", "category": "Reports", "size": 576596, "link": ""}, {"id": "study-rin", "title": "Laser relative intensity noise", "description": "7 pages · Optical setup, multi-decimation acquisition and noise spectra from 4–5 October.", "visible": true, "date": "2026-12-25", "name": "rin.pdf", "digest": "b6b9c01add2997ff3e72b2bbc79844c4c928476234a7524573544a52dd72d021", "category": "Reports", "size": 527230, "link": ""}, {"id": "study-spectra", "title": "Five-band noise spectra", "description": "Provisional plot · Laser, detector and digitizer from 1 Hz to 1 MHz.", "visible": true, "date": "2026-12-25", "name": "spectra.pdf", "digest": "63ff5a15e0cb684e88ed76812e99954d80e8d6b776cff155462d71f542852f18", "category": "Reports", "size": 33241, "link": ""}, {"id": "study-laser", "title": "Laser noise at 1–100 Hz", "description": "Provisional plot · DC-referred spectrum of the illuminated detector.", "visible": true, "date": "2026-12-25", "name": "laser.pdf", "digest": "335951f8ff4beff870476f194d46172ce45c6a726bed60c8550a1e88d790f11d", "category": "Reports", "size": 28482, "link": ""}]
 const url=(file:Entry)=>studies.includes(file)?"/research/"+file.name+"?v=lab2":archiveHost+'/api/archive?id='+encodeURIComponent(file.id)
@@ -51,7 +51,7 @@ export default function Page(){
  function openProject(i:number){setIdx(i);setModal('project')}
  function share(){setMenu(false);setModal('share')}
  const site="https://nayan8250.github.io/"
- const download=(item:Entry)=><a className="btn download" download={item.name} aria-label={'Download '+item.name} href={url(item)}><Download size={17}/>Download</a>
+ const download=(item:Entry)=>/\.pdf$/i.test(item.name)?<a className="btn download" aria-label={'View '+item.name+' (new tab)'} href={url(item)+(studies.includes(item)?'':'&view=1')} target="_blank" rel="noopener noreferrer"><FileText size={17}/>View PDF</a>:<a className="btn download" download={item.name} aria-label={'Download '+item.name} href={url(item)}><Download size={17}/>Download</a>
  return <>
  <header><div className="wrap bar" onClick={e=>{if((e.target as Element).closest('a'))setMenu(false)}}><Logo/><nav className={menu?'opened':''}>{nav.map(n=><a key={n} className={active===n?'active':''} href={'#'+n.toLowerCase()}>{n}</a>)}</nav><button className="btn share" onClick={share} aria-label="Share profile"><Share2 size={16}/><span>Share</span></button><button aria-label="Toggle navigation" aria-expanded={menu} className="menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
  <main>
