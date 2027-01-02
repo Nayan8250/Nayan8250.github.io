@@ -58,7 +58,12 @@ export default function Page(){
  <p>I build FPGA-based control systems and measure laser noise for precision interferometry.</p>
  <div className="actions"><a className="primary" href="#research"><Orbit/>Explore research</a><CV/></div>
  </div></section>
- <section id="research"><div className="wrap"><div dangerouslySetInnerHTML={{__html:"<a href=\"/research/\" style=\"display:block;padding:18px 20px;margin-bottom:30px;border:1px solid #305466;border-radius:14px;background:#102234;color:#91e6dd;font-weight:700\">December 2026 \u00b7 Precision PLL, laser noise plots and lab notes \u2197</a>"}}/>
+ <section id="research"><div className="wrap"><article style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:"16px",padding:"20px",border:"1px solid #305466",borderRadius:14,background:"#102234",marginBottom:14}}>
+  <div style={{flex:"1 1 320px"}}><h3>Laboratory Automation</h3><p style={{margin:"6px 0 0",color:"#b1bfd2"}}>Python and PySide6 tools for instrument control, PLL experiments and paired Moku measurements. Try the simulation with sample data.</p></div>
+  <a href="/automation/" className="textbtn"><BookOpen size={18}/>Read the full guide</a>
+  <a href="/automation/Automation-desktop-source.zip" className="btn download" download="Automation-desktop-source.zip"><Download size={17}/>Download source ZIP</a>
+ </article>
+ <div dangerouslySetInnerHTML={{__html:"<a href=\"/research/\" style=\"display:block;padding:18px 20px;margin-bottom:30px;border:1px solid #305466;border-radius:14px;background:#102234;color:#91e6dd;font-weight:700\">December 2026 \u00b7 Precision PLL, laser noise plots and lab notes \u2197</a>"}}/>
  <div className="heading"><h2>Selected research</h2><button className="textbtn" onClick={()=>setAll(!all)} aria-expanded={all}><Grid2X2 size={16}/>{all?'Show selected':'View all projects'}</button></div>
  <div className="cards">{projects.slice(0,3).map((p,i)=><button key={p.title} className="card" onClick={()=>openProject(i)}>
  <div className="photo"><img src={'/project'+i+'.webp'} alt=""/><span>{i===0?<Cpu/>:i===1?<FlaskConical/>:<Radio/>}{p.area}</span></div>

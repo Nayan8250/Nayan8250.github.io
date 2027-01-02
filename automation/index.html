@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratory Automation | Desktop download and user guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#182947;font:17px/1.65 system-ui}header{background:linear-gradient(110deg,#122343,#3830a5);color:white}section,main,footer{max-width:1000px;margin:auto;padding:32px 5%}section{padding-block:60px}h1{font-size:clamp(36px,6vw,62px);line-height:1.08;letter-spacing:-.04em;margin:.4em 0}h2{margin-top:2.3em;border-top:1px solid #ced7eb;padding-top:1em;line-height:1.25}h3{color:#4037aa}a{color:#4037aa;text-underline-offset:4px}header a{color:white}strong{font-weight:680}small{letter-spacing:.12em;color:#8cf2e6;font-weight:bold}.btn{display:inline-block;background:#87f5da;color:#102340;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:9px;margin:12px 14px 12px 0}nav{display:flex;flex-wrap:wrap;gap:10px 22px}img{display:block;width:100%;border-radius:10px;border:1px solid #ccd7ea;margin-top:24px}pre,aside{padding:18px;border-radius:10px;background:#172443;color:white;overflow:auto}aside{background:#e6f4f4;color:#124741;border-left:4px solid #0a8577}code{overflow-wrap:anywhere}dt{font-weight:700;margin-top:14px}dd{margin-left:0}li{margin-bottom:9px}footer{font-size:14px;color:#495978}details{padding:12px;background:white;border-bottom:1px solid #dae2ee}summary{cursor:pointer;font-weight:650}@media print{header,pre{background:white;color:black}nav,.btn{display:none}details>*{display:block}h2,h3{break-after:avoid}}
+@font-face{font-family:DM;src:url(/DMSans_400Regular.ttf)}@font-face{font-family:DM;src:url(/DMSans_700Bold.ttf);font-weight:700}@font-face{font-family:Space;src:url(/SpaceGrotesk_700Bold.ttf);font-weight:700}
+body{background:#070d18;color:#d8e3f3;font-family:DM,Arial,sans-serif}header{background:linear-gradient(115deg,#0d1626,#102f46)}h1,h2,h3{font-family:Space,Arial,sans-serif;color:#f4f8ff}h2,img,details{border-color:#203047}a,small,header a{color:#57d7fb}.btn{background:#57d7fb;color:#070d18}details,pre{background:#0d1626}aside{background:#0b2839;color:#e0f5ff;border-color:#57d7fb}footer{color:#b1bfd2}a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #ffbf6e;outline-offset:4px}summary{padding:4px}
+@media print{body,header,h1,h2,h3,pre,aside,details,footer,a{color:black;background:white}}
+</style>
+<header id="top"><section><a href="/#research">Nayan Das · Research</a><br><br><small>PYTHON • PYSIDE6 • WINDOWS</small>
+<h1>Laboratory Automation</h1>
+<p>Explore simulated instruments, plan 20 MHz PLL experiments and analyze paired recordings on your own computer. Start with the included examples. No bench equipment is needed.</p>
+<a class="btn" href="Automation-desktop-source.zip" download>Download source ZIP</a> <a href="#example">Try the sample data</a>
+<p>62 KiB source archive · Python 3.12 · Dependencies installed separately</p></section></header>
+<main><nav><a href="#install">Install</a><a href="#tour">Workspace</a><a href="#generators">Generators</a><a href="#recipes">Experiments</a><a href="#example">Analysis</a><a href="#files">Results</a><a href="#help">Troubleshooting</a></nav>
+<h2 id="install">1. Install and launch</h2>
+<p>Use Windows with 64-bit Python 3.12, the Python launcher, pip and Tcl/Tk. Extract the ZIP into a writable folder. Open PowerShell in the folder containing <code>main.py</code>. Run each line separately.</p>
+<pre>py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py</pre>
+<p>For later launches, run just the last command from the same folder. To check your installation, run the offline tests after closing the application.</p>
+<pre>.\.venv\Scripts\python.exe -m unittest discover -s tests -v</pre>
+<aside>Keep <strong>Simulation Mode</strong> selected for this guide. The source includes real hardware controls. Avoid Detect Real Instruments, device connections and server checks during offline use. The download gives no access to the publisher’s laboratory.</aside>
+<img src="dashboard.png" alt="Dashboard in simulation mode showing the four disconnected instruments">
+<h2 id="tour">2. Explore the eight tabs</h2>
+<dl><dt>Dashboard</dt><dd>Choose Scan Instruments in simulation mode. Review the activity panel and the four connection indicators. Serial assignments are blank in the public copy. Discovery, server checks and configuration are separate actions.</dd>
+<dt>Red Pitaya PLL</dt><dd>Opens a separate controller for coarse and Fine PID, handover, filters, limits and live readouts. A compatible server is required and is excluded from the download. No firmware is supplied. Leave the client disconnected for this tutorial.</dd>
+<dt>Signal Generators</dt><dd>Edit SG1 and SG2 independently, select channels and store a local preset. See the controls below.</dd>
+<dt>Oscilloscope</dt><dd>Choose timebase and point count, enable channels, and adjust scale, coupling and offset. Capture a simulated waveform or turn on continuous acquisition. Export writes time and the first enabled channel. For two-channel measurements use simultaneous logs.</dd>
+<dt>Spectrum Analyzer</dt><dd>Set center and span, generate a simulated trace, search for its peak and export CSV. Scope and spectrum readback buttons query settings separately. Their plotted examples remain simulated.</dd>
+<dt>Experiment Automation</dt><dd>Use the original simulated target sweep for a sequence of setpoints, or open PLL characterization for a guided recipe. Stop ends the simulated timer. Export saves the recorded setpoints.</dd>
+<dt>Data Analysis</dt><dd>Open CSV for a single numeric series and Welch PSD. Select the paired-log tool for tracking response, cross-spectra and overlapping Allan deviation.</dd>
+<dt>Moku:Lab</dt><dd>Selecting this tab attempts to open the official application. Use Data Analysis for offline import without opening a Moku session. The application and converter are separate vendor downloads.</dd></dl>
+<img loading="lazy" src="scope.png" alt="Two simulated oscilloscope waveforms with acquisition and trigger controls">
+<h2 id="generators">3. Edit generator settings</h2>
+<p>Select SG1 or SG2 and the corresponding channel. Use the keyboard, adjustment arrows or the carrier step selector down to 1 µHz. Shift with an arrow adjusts the finest digit on supported fields. The mouse wheel does not change closed selectors or spinboxes.</p>
+<p>The carrier sweep changes the simulated carrier value. The PLL tracking recipe varies the internal FM rate with a fixed carrier. The setup assumes SG1 as reference and SG2 with external FM. The sensitivity display is a nominal calculation, not a measured calibration.</p>
+<p>Expand Advanced for load, phase, offset, simulated carrier waveform and external reference range. Save Preset stores the current drafts locally. Loading a preset does not apply hardware settings. Read Hardware Settings replaces mapped drafts with the last queried values. Revert restores that snapshot. A confirmed Apply can change hardware. Inspect any readback mismatch before continuing.</p>
+<aside>Use physical instruments only under an approved local test plan. Do not parallel another source with OUT1. The compatible Red Pitaya server may disable PID on disconnect. Host telemetry is timestamped when processed, and OUT1 is a command value. Treat unknown lock or saturation as unverified.</aside>
+<h2 id="recipes">4. Plan a PLL experiment</h2>
+<p>Open Experiment Automation → PLL characterization. Choose a workflow and review the manual checkpoints. Save Recipe writes JSON for reuse. Preview lists dwell times and planned records. The storage estimate assumes eight float64 columns and excludes CSV overhead and additional copies.</p>
+<img loading="lazy" src="recipe.png" alt="Offline PLL recipe editor with tone list, record duration, repeats and manual checkpoints">
+<h3>Closed-loop tracking</h3>
+<p>For a software rehearsal only, try the default 1–500 Hz list, 2,000 planned samples/s and a hypothetical 700 Hz tracking bandwidth. Choose two repeats and half-deviation checks. Preview should list 36 records. Actual bandwidth requires independent verification. The longer of the duration and cycle requirements sets each recording time.</p>
+<p>Review the checkpoints and start Dry run. Change Healthy simulation to a simulated fault to verify an abort. The simulated reference restores its initial settings. No physical injection, recording, handover or PID adjustment occurs. The rehearsal is accelerated.</p>
+<h3>Noise budget</h3>
+<p>Review the unlocked, locked, split-source floor, detector and actuator checkpoints. Keep acquisition conditions matched. Skip measurements without calibrated telemetry. Record wiring, clock, load, nominal frequencies and operating conditions with each run. Actuator analysis expects measured input volts and simultaneous SG2 frequency in Hz. Residual noise includes all contributing sources. No floor is automatically subtracted.</p>
+<h3>Independent validation</h3>
+<p>Quick plans a 60-second check. Validation defaults to repeated 600-second baseline and candidate records. Allow more disk and memory for longer logs. Capture actual data separately in the official Moku application and import completed files. Record a unique repeat number for each pair.</p>
+<h2 id="example">5. Analyze a known signal</h2>
+<p><a href="example-tracking.csv" download>Download the synthetic two-channel example CSV</a>. It contains five seconds of simulated data at 1,000 samples/s. The flag columns are synthetic.</p>
+<ol><li>Open Data Analysis → Paired Moku logs → Open .li / CSV. Select the example.</li>
+<li>Choose Phase rad and seconds. Map time to <code>time_s</code>, CH1 to <code>sg1_rad</code> and CH2 to <code>sg2_rad</code>.</li>
+<li>Map both amplitude columns and matching flags. Locked equals 1 when locked. Slip, saturation, handover and overrange equal 1 when a fault is present.</li>
+<li>Choose Tracking, 10 Hz tone, 100 Hz example bandwidth and a 1–50 Hz integration band. Leave the nominal frequencies at 20 MHz. Use zero as the amplitude threshold. Leave Wrapped phase unchecked.</li>
+<li>Choose Analyze and export. Open the run folder and inspect <code>result.json</code>. Choose Compare result files / Bode for the single response point.</li></ol>
+<aside><strong>Expected result</strong> · CH2 has half the CH1 amplitude and leads by 0.2 radians. Expect a magnitude near 0.5, gain near −6.02 dB, phase near +11.46° and coherence near 1. This is closed-loop tracking T, not direct open-loop gain.</aside>
+<h3>Import your recordings</h3>
+<p>Use a completed, settled recording per tone. For native .li logs install the <a href="https://liquidinstruments.com/utilities/">official converter</a>. The app can use mokucli on PATH or a manually converted companion CSV. Verify headers, units and time alignment. Reopen the original log to analyze another quantity.</p>
+<p>Use absolute frequency in Hz, frequency deviation in Hz, or phase in radians, degrees or cycles. Select the matching time unit. Unlocked uses its own nominal frequency pair. All other conditions use the Locked pair. Use zero tone for noise analysis. Enter the actual drive deviation for half-drive comparisons.</p>
+<p>The importer rejects nonfinite selected signals, nonmonotonic time and interval errors above 1%. Inspect phase jumps before enabling unwrapping. Wrapped phase alone cannot reliably reveal every full-cycle slip. Unknown telemetry does not establish lock.</p>
+<h2 id="files">6. Read and compare results</h2>
+<p>Open run folder shows the current directory under <code>data/pll</code>. Each run has a unique identifier. Keep the original recording in protected storage. Read-only copies and SHA-256 checksums support integrity checks but do not prevent deliberate changes.</p>
+<dl><dt>result.json and settings.json</dt><dd>Inspect cadence, selected units, drift, integration limits, phase RMS, warnings and any fitted transfer function. Cached instrument values may predate acquisition.</dd>
+<dt>spectra.csv and fractional_oadev.csv</dt><dd>Compare CH1, CH2 and CH2 minus CH1. PSD is squared signal units per Hz. ASD is signal units per square root Hz. Cross-spectrum uses conjugate CH1 times CH2. OADEV uses fractional frequency. Treat estimates from few pairs cautiously.</dd>
+<dt>PDF and PNG</dt><dd>Use the PDF for vector figures or the 300 dpi PNG for slides. For a sweep, combine settled recordings across tones. Check coherence and uncertainty before interpreting the curve.</dd>
+<dt>Matched comparisons</dt><dd>Clear the comparison list between studies. New exports join automatically. Add earlier result files individually. Use at least two independent pairs with matching repeat numbers, time grids and settings. Paired standard errors describe repeat variation. Do not reuse the same recording as independent data.</dd></dl>
+<h2 id="help">7. Troubleshooting</h2>
+<details open><summary>Python or a package is missing</summary>Check that Python 3.12 includes Tcl/Tk. Run the installation commands in the extracted folder. Use the same virtual environment for installation and launch.</details>
+<details open><summary>The tracking fit stops</summary>Check the actual tone, sampling rate and tracking bandwidth. Supply at least nine cycles and enough settled samples. Investigate flagged faults or gaps before using a record.</details>
+<details open><summary>The Moku file will not open</summary>Use the official converter to create CSV and verify the time and channel headings. Keep the original .li file. Never rename a binary log to .csv.</details>
+<details open><summary>Dry run was interrupted</summary>Review progress.json and simulated_scpi.json when available. Recover the saved settings.json, check the preview and start a new rehearsal.</details>
+<p><a href="#top">Return to download</a></p></main>
+<footer>Source ZIP SHA-256<br><code>151e0fd6ed9f85265f872bcc5dd0a9fe780f31e000d70099628181485c1ee5bd</code></footer></html>
